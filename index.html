@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soham Sharma | Cybersecurity Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: A single-page, top-down portfolio structure was chosen for its intuitive user flow, allowing recruiters to quickly scroll through all key information. The structure starts with a strong hero section to establish identity, followed by a summary. The core interactive elements are a filterable skills chart to demonstrate technical breadth and clickable project cards that open modals for detailed exploration. This approach keeps the main view uncluttered while providing depth on demand, which is ideal for a resume where scannability is key. A sticky navigation bar enhances usability by allowing instant jumps to any section. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Technical Skills List -> Goal: Organize/Compare -> Viz: Horizontal Bar Chart -> Interaction: Category filter buttons update the chart dynamically -> Justification: Transforms a static list into an engaging, filterable visualization that highlights skill sets effectively. Library: Chart.js.
+        - Report Info: Project Descriptions -> Goal: Inform/Showcase -> Presentation: Grid of cards -> Interaction: Clicking a card opens a modal with project details -> Justification: Keeps the main layout clean and focused, allowing users to dive into specific projects without layout shifts or navigating away. Method: HTML/CSS/JS for modal logic.
+        - All other text-based sections (Summary, Experience, Education) are presented in clean, styled HTML cards to ensure readability and a professional look.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 50vh;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 500px;
+            }
+        }
+        @keyframes rotate-gradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .dynamic-bg::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            top: -5%;
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            background: conic-gradient(from 0deg, #14b8a6, #a78bfa, #f472b6, #14b8a6);
+            animation: rotate-gradient 6s linear infinite;
+            filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-slate-900">Soham Sharma</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#summary" class="text-slate-600 hover:text-teal-600 transition-colors">Summary</a>
+                <a href="#skills" class="text-slate-600 hover:text-teal-600 transition-colors">Skills</a>
+                <a href="#projects" class="text-slate-600 hover:text-teal-600 transition-colors">Projects</a>
+                <a href="#experience" class="text-slate-600 hover:text-teal-600 transition-colors">Experience</a>
+                <a href="#contact" class="bg-teal-500 text-white px-4 py-2 rounded-full hover:bg-teal-600 transition-transform hover:scale-105">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-slate-800">
+                <span class="text-2xl">☰</span>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 sm:px-6 pb-4">
+             <a href="#summary" class="block py-2 text-slate-600 hover:text-teal-600">Summary</a>
+             <a href="#skills" class="block py-2 text-slate-600 hover:text-teal-600">Skills</a>
+             <a href="#projects" class="block py-2 text-slate-600 hover:text-teal-600">Projects</a>
+             <a href="#experience" class="block py-2 text-slate-600 hover:text-teal-600">Experience</a>
+             <a href="#contact" class="block mt-2 text-center bg-teal-500 text-white px-4 py-2 rounded-full hover:bg-teal-600">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <div class="relative w-40 h-40 mx-auto mb-8 dynamic-bg rounded-full">
+                   <img src="images/profile-pic1.png" alt="Soham Sharma" class="w-full h-full object-cover rounded-full border-4 border-white shadow-lg">
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900">Soham Kanhaiyalal Sharma</h1>
+                <p class="mt-4 text-lg sm:text-xl md:text-2xl text-teal-600 font-medium">Cybersecurity Student</p>
+                <div class="mt-8 flex justify-center space-x-6">
+                    <button class="open-contact-modal text-slate-600 hover:text-teal-600 transition-colors text-3xl" aria-label="Email">📧</button>
+                    <a href="https://www.linkedin.com/in/soham-sharma-74635a242/" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-600 transition-colors text-3xl" aria-label="LinkedIn">🌐</a>
+                    <a href="https://github.com/Sohamsharmaaaa" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-teal-600 transition-colors text-3xl" aria-label="GitHub">💻</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="summary" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+                <h2 class="text-3xl font-bold text-center mb-8 text-slate-900">Summary</h2>
+                 <div class="bg-slate-50 p-6 sm:p-8 rounded-lg shadow-md">
+                    <p class="text-lg text-slate-700 leading-relaxed">
+                        I am a cybersecurity student with robust foundations in network defense, penetration testing, and digital forensics. Eager to immerse myself in a cybersecurity internship where I can apply my hands-on skills in ethical hacking, threat analysis, and system protection while positively contributing to real-world security challenges.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-16">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="text-3xl font-bold text-center mb-2 text-slate-900">Technical Skills</h2>
+                <p class="text-center text-slate-600 mb-8 max-w-2xl mx-auto">This section provides an overview of my technical abilities. Use the buttons below to filter the skills by category and see a visual representation of my proficiency in different areas of cybersecurity.</p>
+                <div class="flex justify-center flex-wrap gap-3 mb-8">
+                    <button class="skill-filter-btn active bg-teal-500 text-white px-5 py-2 rounded-full" data-category="all">All Skills</button>
+                    <button class="skill-filter-btn bg-white text-slate-700 px-5 py-2 rounded-full border border-slate-300 hover:bg-teal-100" data-category="Networking & Security">Networking & Security</button>
+                    <button class="skill-filter-btn bg-white text-slate-700 px-5 py-2 rounded-full border border-slate-300 hover:bg-teal-100" data-category="Security Tools">Security Tools</button>
+                    <button class="skill-filter-btn bg-white text-slate-700 px-5 py-2 rounded-full border border-slate-300 hover:bg-teal-100" data-category="OS & Languages">OS & Languages</button>
+                </div>
+                <div class="bg-white p-4 sm:p-6 rounded-lg shadow-lg">
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="text-3xl font-bold text-center mb-2 text-slate-900">Projects</h2>
+                <p class="text-center text-slate-600 mb-12 max-w-2xl mx-auto">Here are some of the hands-on projects I've worked on to apply my skills. Click on any project card to view more details about the objective, process, and technologies used.</p>
+                <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+                </div>
+            </div>
+        </section>
+        
+        <section id="experience" class="py-16">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 text-slate-900">Internship & Leadership</h2>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-slate-900">Cybersecurity Internship</h3>
+                        <p class="text-teal-600 font-medium mb-3">Seeking Opportunities</p>
+                        <p class="text-slate-600">Actively seeking a challenging internship role to apply theoretical knowledge, develop practical industry skills, and contribute to a security team's objectives.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-slate-900">Founder, Creators Business</h3>
+                        <p class="text-slate-500 font-medium mb-3">Nashik, India</p>
+                        <ul class="list-disc list-inside text-slate-600 space-y-2">
+                           <li>Initiated a startup to explore the integration of modern business strategies with technology-driven solutions.</li>
+                           <li>Gained foundational experience in project management, leadership, and innovative problem-solving.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+                 <h2 class="text-3xl font-bold text-center mb-8 text-slate-900">Education</h2>
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-lg shadow-inner border border-slate-200 text-center">
+                    <h3 class="text-xl font-bold text-slate-900">Bachelor of Science (B.Sc), Computer Science</h3>
+                    <p class="mt-2 text-slate-600">KK Wagh College of Arts, Commerce, Science and Computer Science, Nashik</p>
+                    <p class="mt-1 text-teal-600 font-medium">Expected Graduation: March 2026</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer id="contact" class="bg-slate-800 text-white py-16">
+        <div class="container mx-auto px-4 sm:px-6 text-center">
+            <h2 class="text-3xl font-bold">Get In Touch</h2>
+            <p class="mt-4 max-w-md mx-auto">I'm actively seeking internship opportunities. Feel free to reach out if you'd like to connect!</p>
+            <button class="open-contact-modal mt-8 inline-block bg-teal-500 text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-teal-600 transition-transform hover:scale-105">Email Me</button>
+             <div class="mt-8 flex justify-center space-x-6">
+                <a href="https://www.linkedin.com/in/soham-sharma-74635a242/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors text-2xl">LinkedIn</a>
+                <a href="https://github.com/Sohamsharmaaaa" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors text-2xl">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="contact-modal" class="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-lg shadow-2xl max-w-lg w-full">
+            <div class="flex justify-between items-center p-5 border-b">
+                <h3 class="text-2xl font-bold text-slate-900">Contact Me</h3>
+                <button id="contact-modal-close-btn" class="text-3xl text-slate-500 hover:text-slate-800">&times;</button>
+            </div>
+            <div class="p-6">
+                <form id="contact-form" action="https://formspree.io/f/xkgqwovp" method="POST" class="space-y-4">
+                    <div>
+                        <label for="user-email" class="block text-sm font-medium text-slate-700">Your Email</label>
+                        <input type="email" id="user-email" name="email" required class="mt-1 block w-full px-3 py-2 bg-white border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label for="user-message" class="block text-sm font-medium text-slate-700">Message</label>
+                        <textarea id="user-message" name="message" rows="4" required class="mt-1 block w-full px-3 py-2 bg-white border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm" placeholder="Your message here..."></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full bg-teal-500 text-white px-4 py-2 rounded-full hover:bg-teal-600 transition-transform hover:scale-105">Send Message</button>
+                    </div>
+                </form>
+                <div id="form-success-message" class="hidden mt-4 text-center p-4 bg-teal-100 text-teal-800 rounded-md">
+                    <p>Thank you! Your message has been sent successfully.</p>
+                </div>
+                <div id="form-error-message" class="hidden mt-4 text-center p-4 bg-red-100 text-red-800 rounded-md">
+                    <p>Oops! Something went wrong. Please try again.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" id="modal-content">
+            <div class="flex justify-between items-center p-5 border-b sticky top-0 bg-white">
+                <h3 id="modal-title" class="text-2xl font-bold text-slate-900">Project Title</h3>
+                <button id="modal-close-btn" class="text-3xl text-slate-500 hover:text-slate-800">&times;</button>
+            </div>
+            <div id="modal-body" class="p-6">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const skillsData = [
+                { name: 'TCP/IP', category: 'Networking & Security', level: 85 },
+                { name: 'DNS', category: 'Networking & Security', level: 75 },
+                { name: 'VPN', category: 'Networking & Security', level: 70 },
+                { name: 'Network Forensics', category: 'Networking & Security', level: 80 },
+                { name: 'Threat Analysis', category: 'Networking & Security', level: 90 },
+                { name: 'Wireshark', category: 'Security Tools', level: 95 },
+                { name: 'Nmap', category: 'Security Tools', level: 90 },
+                { name: 'Burp Suite', category: 'Security Tools', level: 75 },
+                { name: 'Metasploit', category: 'Security Tools', level: 85 },
+                { name: 'Splunk', category: 'Security Tools', level: 65 },
+                { name: 'ELK Stack', category: 'Security Tools', level: 60 },
+                { name: 'Linux (Kali, Ubuntu)', category: 'OS & Languages', level: 95 },
+                { name: 'Python', category: 'OS & Languages', level: 85 },
+                { name: 'Bash', category: 'OS & Languages', level: 80 },
+                { name: 'JavaScript', category: 'OS & Languages', level: 70 }
+            ];
+
+            const projectsData = [
+                {
+                    title: 'Wireshark Packet Capture & Analysis',
+                    description: 'Captured and analyzed over 1,000 live network packets using Wireshark to identify traffic anomalies, filter by protocol, and detect potential security threats.'
+                },
+                {
+                    title: 'Vulnerability Exploitation (Metasploitable2)',
+                    description: 'Identified and exploited common system vulnerabilities (e.g., weak credentials, misconfigurations) on a Metasploitable2 virtual machine for penetration testing practice.'
+                },
+                {
+                    title: 'Phishing Simulation Page',
+                    description: 'Developed a functional phishing webpage to demonstrate social engineering tactics, understand attacker methodologies, and educate on identifying malicious login forms.'
+                },
+                {
+                    title: 'Password Strength Checker',
+                    description: 'Built a Python-based tool with a user interface and blacklist filtering to assess password robustness and educate users on creating stronger credentials.'
+                }
+            ];
+
+            const projectsGrid = document.getElementById('projects-grid');
+            projectsData.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 p-6 rounded-lg shadow-md cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all';
+                card.dataset.index = index;
+                card.innerHTML = `<h3 class="text-xl font-bold text-slate-900">${project.title}</h3><p class="mt-2 text-slate-600">Click to learn more</p>`;
+                projectsGrid.appendChild(card);
+            });
+
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            const skillsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: skillsData.map(s => s.name),
+                    datasets: [{
+                        label: 'Proficiency',
+                        data: skillsData.map(s => s.level),
+                        backgroundColor: 'rgba(20, 184, 166, 0.6)',
+                        borderColor: 'rgba(15, 118, 110, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function (value) {
+                                    return value + "%"
+                                }
+                            }
+                        },
+                        y: {
+                           ticks: {
+                                autoSkip: false
+                           }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    return `Proficiency: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const filterButtons = document.querySelectorAll('.skill-filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const category = button.dataset.category;
+                    
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-teal-500', 'text-white');
+                        btn.classList.add('bg-white', 'text-slate-700');
+                    });
+                    button.classList.add('active', 'bg-teal-500', 'text-white');
+                    button.classList.remove('bg-white', 'text-slate-700');
+
+
+                    const filteredSkills = category === 'all'
+                        ? skillsData
+                        : skillsData.filter(skill => skill.category === category);
+
+                    skillsChart.data.labels = filteredSkills.map(s => s.name);
+                    skillsChart.data.datasets[0].data = filteredSkills.map(s => s.level);
+                    skillsChart.update();
+                });
+            });
+
+            const projectModal = document.getElementById('project-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+
+            projectsGrid.addEventListener('click', (e) => {
+                const card = e.target.closest('[data-index]');
+                if (card) {
+                    const project = projectsData[card.dataset.index];
+                    modalTitle.textContent = project.title;
+                    modalBody.innerHTML = `<p class="text-slate-700 leading-relaxed">${project.description}</p>`;
+                    projectModal.classList.remove('hidden');
+                }
+            });
+            
+            const closeProjectModal = () => {
+                 projectModal.classList.add('hidden');
+            }
+
+            modalCloseBtn.addEventListener('click', closeProjectModal);
+            projectModal.addEventListener('click', (e) => {
+                if (e.target === projectModal) {
+                    closeProjectModal();
+                }
+            });
+
+            const contactModal = document.getElementById('contact-modal');
+            const openContactModalBtns = document.querySelectorAll('.open-contact-modal');
+            const contactModalCloseBtn = document.getElementById('contact-modal-close-btn');
+            const contactForm = document.getElementById('contact-form');
+            const successMessage = document.getElementById('form-success-message');
+            const errorMessage = document.getElementById('form-error-message');
+
+            const openContactModal = () => {
+                contactForm.style.display = 'block';
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+                contactModal.classList.remove('hidden');
+            }
+            const closeContactModal = () => contactModal.classList.add('hidden');
+
+            openContactModalBtns.forEach(btn => btn.addEventListener('click', openContactModal));
+
+            contactModalCloseBtn.addEventListener('click', closeContactModal);
+            contactModal.addEventListener('click', (e) => {
+                if (e.target === contactModal) closeContactModal();
+            });
+
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                const formData = new FormData(contactForm);
+                fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }).then(response => {
+                    if (response.ok) {
+                        contactForm.style.display = 'none';
+                        successMessage.style.display = 'block';
+                        contactForm.reset();
+                    } else {
+                         contactForm.style.display = 'none';
+                         errorMessage.style.display = 'block';
+                    }
+                }).catch(error => {
+                    contactForm.style.display = 'none';
+                    errorMessage.style.display = 'block';
+                });
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const navLinks = document.querySelectorAll('#mobile-menu a, #header nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if(!mobileMenu.classList.contains('hidden')){
+                       mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
+
